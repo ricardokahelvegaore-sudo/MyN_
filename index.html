@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>M&N - Ropa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<nav class="menu">
+    <a href="index.html">🏠 Inicio</a>
+   <a href="index1.html">👕 Categorias</a>
+</nav>
+<header id="inicio">
+    <h1 class="logo-titulo">
+    <img src="img/logoMyN.png">
+    </h1>
+    
+</header>
+
+<section class="catalogo" id="productos">
+
+    <div class="tarjeta">
+        <img src="img/marca1.jpg" alt="ft1">
+    </div>
+
+    <div class="tarjeta">
+        <img src="img/marca2.jpg" alt="ft2">
+    </div>
+
+    <div class="tarjeta">
+        <img src="img/marca3.jpg" alt="ft3">
+    </div>
+</section>
+    <p id="estado" class="estado"></p>
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a href="#" onclick="enviarWhatsApp()" class="btn-wsp-flotante">
+    💬
+</a>
+<footer id="contacto" class="footer">
+<div class="footer-contenido">
+
+        <h3>M&N 👗 </h3>
+        <p>Lo Mejor en Ropa ❤️</p>
+
+        <div class="redes">
+            <a href="https://wa.me/51916075623" target="_blank">💬 WhatsApp</a>
+            <a href="https://www.facebook.com/" target="_blank">📘 Facebook</a>
+            <a href="https://www.instagram.com/" target="_blank">📸 Instagram</a>
+        </div>
+
+        <p class="copy">© 2026 M&N - Todos los derechos reservados</p>
+
+    </div>
+<script>
+function actualizarEstado() {
+    const ahora = new Date();
+    const hora = ahora.getHours();
+
+    const estado = document.getElementById("estado");
+
+    if (hora >= 11 && hora < 22) {
+        estado.textContent = "🟢 ABIERTO";
+        estado.classList.remove("cerrado");
+        estado.classList.add("abierto");
+    } else {
+        estado.textContent = "🔴 CERRADO";
+        estado.classList.remove("abierto");
+        estado.classList.add("cerrado");
+    }
+}
+
+actualizarEstado();
+setInterval(actualizarEstado, 60000); // se actualiza cada minuto
+</script>
+</footer>
+</body>
+</html>
